@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<header><div class="eyebrow">PYTHON FIELD NOTES / 01</div><h1>Python 基础概念<br>从语法到理解</h1><p>把零散提问组织成一套可以反复查阅的知识笔记。每个主题都有核心结论、生活化类比、代码示例与易错点，重点理解“为什么”，而不是死记规则。</p><div class="header-meta"><span>14 个主题</span><span>生活化类比</span><span>交互式演示</span><span>离线单文件</span></div></header>
+<header><div class="eyebrow">PYTHON FIELD NOTES / 01</div><h1>Python 基础概念<br>从语法到理解</h1><p>把零散提问组织成一套可以反复查阅的知识笔记。每个主题都有核心结论、生活化类比、代码示例与易错点，重点理解“为什么”，而不是死记规则。</p><div class="header-meta"><span>16 个主题</span><span>生活化类比</span><span>交互式演示</span><span>离线单文件</span></div></header>
 <div class="layout"><aside class="sidebar"><h2>知识目录</h2><nav class="nav" role="tablist" aria-label="知识主题">
 <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0" data-tab="0"><span class="num">01</span> 学习地图</button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1" data-tab="1"><span class="num">02</span> 变量与对象引用</button>
@@ -28,8 +28,9 @@
 <button class="tab" role="tab" aria-selected="false" aria-controls="p12" id="t12" data-tab="12"><span class="num">13</span> 哈希与可哈希性</button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p13" id="t13" data-tab="13"><span class="num">14</span> 列表错题强化</button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p14" id="t14" data-tab="14"><span class="num">15</span> 哈希与集合强化</button>
-</nav><div class="progress"><div id="prog"></div></div><div class="sidebar-note">建议路径：先理解变量与对象 → 可变性 → 容器 → 类与类型，再学习其他独立语法。<br><br>新增内容：列表复制、元组设计、哈希机制、集合去重与专项练习。<br><br>提示：<span class="kbd">←</span> <span class="kbd">→</span> 可切换标签（导航聚焦时）。</div></aside><main class="content">
-<section class="panel active" id="p0" role="tabpanel" aria-labelledby="t0"><div class="topic-head"><div class="kicker">00 / OVERVIEW</div><h2>先建立一张知识地图</h2><p>这些问题看似零散，其实可以分为“对象模型”“日常语法”和“底层运算”三个层次。</p></div><article class="card"><h3>三条主线</h3><div class="tiles"><div class="tile"><strong>① 数据究竟是什么？</strong><p>变量、引用、对象、类、字面量、可变性。解决“代码究竟在改变什么”的问题。</p></div><div class="tile"><strong>② 如何组织与使用数据？</strong><p>列表、元组、集合、冻结集合、浅拷贝、哈希、作用域、字符串格式化。解决“怎么写清晰且正确的程序”。</p></div><div class="tile"><strong>③ 整数如何在二进制层面运算？</strong><p>AND、OR、XOR、左右移。解决“为什么看似奇怪的整数计算会得到这个结果”。</p></div><div class="tile"><strong>④ 什么值得优先掌握？</strong><p>阅读 Python / AI Agent 代码时，变量引用、容器、作用域、字符串处理比复杂位运算更常用。</p></div></div></article><article class="card"><h3>最值得反复思考的三句话</h3><div class="core">变量名引用对象；赋值和修改对象不是一回事。</div><div class="core">类可以把数据与操作数据的行为组织在一起，但设计对象更重要的是划清职责边界。</div><div class="core">判断一个操作是否合法，要看它修改了哪个对象，以及那个对象是否允许修改。</div><p class="small">左侧选择主题开始阅读。各主题独立成页，可以直接当作速查手册使用。</p></article></section>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p15" id="t15" data-tab="15"><span class="num">16</span> for 与迭代器</button>
+</nav><div class="progress"><div id="prog"></div></div><div class="sidebar-note">建议路径：先理解变量与对象 → 可变性 → 容器 → 类与类型，再学习其他独立语法。<br><br>新增内容：for 循环、Java 对比、迭代器、range、生成器与 Agent 流式处理。<br><br>提示：<span class="kbd">←</span> <span class="kbd">→</span> 可切换标签（导航聚焦时）。</div></aside><main class="content">
+<section class="panel active" id="p0" role="tabpanel" aria-labelledby="t0"><div class="topic-head"><div class="kicker">00 / OVERVIEW</div><h2>先建立一张知识地图</h2><p>这些问题看似零散，其实可以分为“对象模型”“日常语法”和“底层运算”三个层次。</p></div><article class="card"><h3>三条主线</h3><div class="tiles"><div class="tile"><strong>① 数据究竟是什么？</strong><p>变量、引用、对象、类、字面量、可变性。解决“代码究竟在改变什么”的问题。</p></div><div class="tile"><strong>② 如何组织与使用数据？</strong><p>列表、元组、集合、冻结集合、浅拷贝、哈希、作用域、字符串格式化、for 与迭代器。解决“怎么写清晰且正确的程序”。</p></div><div class="tile"><strong>③ 整数如何在二进制层面运算？</strong><p>AND、OR、XOR、左右移。解决“为什么看似奇怪的整数计算会得到这个结果”。</p></div><div class="tile"><strong>④ 什么值得优先掌握？</strong><p>阅读 Python / AI Agent 代码时，变量引用、容器、作用域、字符串处理比复杂位运算更常用。</p></div></div></article><article class="card"><h3>最值得反复思考的三句话</h3><div class="core">变量名引用对象；赋值和修改对象不是一回事。</div><div class="core">类可以把数据与操作数据的行为组织在一起，但设计对象更重要的是划清职责边界。</div><div class="core">判断一个操作是否合法，要看它修改了哪个对象，以及那个对象是否允许修改。</div><p class="small">左侧选择主题开始阅读。各主题独立成页，可以直接当作速查手册使用。</p></article></section>
 <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1"><div class="topic-head"><div class="kicker">01 / OBJECT MODEL</div><h2>变量与对象引用</h2><p>先分清“名字”和“东西”，很多 Python 疑问会迎刃而解。</p></div><article class="card"><h3>一个变量究竟是什么？</h3><div class="core">变量名是对象的引用名称。<code>=</code> 通常让变量名绑定到右侧表达式得到的对象。</div><div class="analogy"><span class="emoji">🏷️</span><div><strong>生活类比：标签与盒子</strong><p>对象是盒子，变量名是贴在盒子上的标签。把标签从旧盒子移到新盒子，不会改变旧盒子内部的东西。</p></div></div><div class="codebox"><button class="copy">复制</button><pre><code>a = [1, 2]
 b = a             # 两个名字引用同一个列表
 b.append(3)
@@ -296,9 +297,151 @@ print(hash(b))</code></pre></div><details><summary>查看答案与原因</summar
 <div class="codebox"><button class="copy">复制</button><pre><code># 需要：记录唯一编号，快速执行 "Bag001" in container</code></pre></div><details><summary>查看答案与原因</summary><p><strong><code>set</code></strong>。它自动去重，平均情况下成员查找接近 O(1)；列表查找通常是 O(n)。如果还要给每个行李编号关联状态值，则考虑 <code>dict</code>。</p></details></div>
 <div class="core">记忆顺序：哈希函数产生整数 → 可哈希保证规则可靠 → 字典/集合利用哈希加速查找 → 冲突时仍需相等性判断。</div>
 </article></section>
+<section class="panel" id="p15" role="tabpanel" aria-labelledby="t15">
+<div class="topic-head"><div class="kicker">15 / FOR &amp; ITERATION</div><h2>for 循环、迭代器与流式处理</h2><p>学习目标：能用自己的话解释“数据从哪里来、下一项怎么取、什么时候结束”，进而读懂 Agent 中的遍历代码。</p></div>
+<article class="card"><h3>先记住一句话：把下一项交给我</h3><div class="core">Python 的 <code>for item in source:</code> 从可迭代对象中逐项获取数据，再执行循环体。它更接近 Java 的增强 for（for-each）。</div><div class="analogy"><span class="emoji">📦</span><div><strong>生活类比：仓库清点料箱</strong><p>按索引取货像“去第 0、1、2 个货位”；迭代像“把下一个料箱递给我”。你负责清点，对方负责找到下一箱；货架、传送带都能使用同一种交接方式。</p></div></div><p><strong>准确说法是“遍历可迭代对象”，不限于序列。</strong>列表、元组、字符串和 range 是序列；字典、集合也可迭代，但不属于序列。</p><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+for fruit in fruits:
+    print(fruit)
+# 依次输出 apple、banana、cherry，每项一行
+
+agent = {&quot;name&quot;: &quot;助手&quot;, &quot;tools&quot;: [&quot;search&quot;]}
+for key in agent:
+    print(key)  # name、tools：字典默认遍历键
+for key, value in agent.items():
+    print(key, value)  # 同时获取键和值
+
+for name in {&quot;Alice&quot;, &quot;Dong&quot;}:
+    print(name)  # 集合不保证遍历顺序</code></pre></div><p>为什么这样设计？同一种循环写法可以处理不同数据来源，不必暴露存储细节，也不必预先知道数据总量。Java 的 Iterable/Iterator 也体现了这种思想。</p></article>
+<article class="card"><h3>Java 传统 for、增强 for 与 Python for</h3><div class="table-wrap"><table><thead><tr><th>写法</th><th>你负责什么</th><th>常见用途</th></tr></thead><tbody><tr><td>Java 传统 for</td><td>初始化、判断条件、更新步骤</td><td>计数、索引或自定义循环控制</td></tr><tr><td>Java 增强 for</td><td>对当前元素执行操作</td><td>遍历数组或 Iterable</td></tr><tr><td>Python for</td><td>对当前元素执行操作</td><td>遍历可迭代对象，包括生成器</td></tr></tbody></table></div><p>下面是完整 Java 示例（Java 8+）：保存为 <code>ForComparison.java</code>，运行 <code>javac ForComparison.java</code>，再运行 <code>java ForComparison</code>。三段循环各输出一次 apple、banana、cherry。</p><div class="codebox"><button class="copy">复制</button><pre><code class="language-java">import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+
+public class ForComparison {
+    public static void main(String[] args) {
+        List&lt;String&gt; fruits = Arrays.asList(&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;);
+
+        // 传统 for：自己控制索引
+        for (int i = 0; i &lt; fruits.size(); i++) {
+            System.out.println(fruits.get(i));
+        }
+
+        // 增强 for：直接使用元素
+        for (String fruit : fruits) {
+            System.out.println(fruit);
+        }
+
+        // 显式迭代器：先判断，再取下一项
+        Iterator&lt;String&gt; it = fruits.iterator();
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+    }
+}</code></pre></div><p><code>Iterable&lt;T&gt;</code> 提供 <code>iterator()</code>；<code>Iterator&lt;T&gt;</code> 用 <code>hasNext()</code> 判断、用 <code>next()</code> 取值。Java 迭代器耗尽后再调用 next() 会抛出 <code>NoSuchElementException</code>。</p><div class="warning">Java 增强 for 遍历 Iterable 时采用迭代器机制；遍历数组时按数组规则处理，不能说“所有增强 for 都依赖 Iterator”。传统 for 也不限于遍历数组或计数。</div></article>
+<article class="card"><h3>Iterable 与 Iterator：书本和书签</h3><div class="analogy"><span class="emoji">📖</span><div><strong>生活类比：一本书、两个书签</strong><p>列表像一本书；列表迭代器像记住阅读位置的书签。给同一本书新建两个书签，阅读进度互不影响。拿同一个书签继续读，则从当前位置往后走。</p></div></div><div class="table-wrap"><table><thead><tr><th>概念</th><th>职责</th><th>例子</th></tr></thead><tbody><tr><td>可迭代对象 Iterable</td><td>可交给 iter() 获取迭代器</td><td>list、str、dict、range、生成器</td></tr><tr><td>迭代器 Iterator</td><td>记住进度，可交给 next() 取下一项；iter(it) 返回自身</td><td>iter(list) 的结果、生成器对象</td></tr></tbody></table></div><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">numbers = [10, 20, 30]
+a = iter(numbers)
+b = iter(numbers)
+print(next(a))  # 10
+print(next(a))  # 20
+print(next(b))  # 10：独立进度
+print(iter(a) is a)  # True：不会重置 a
+print(list(a))      # [30]：消耗剩余项
+print(list(a))      # []：已经耗尽
+print(list(numbers))  # [10, 20, 30]：原列表仍在</code></pre></div><div class="core">迭代器也是可迭代对象，但可迭代对象不一定是迭代器。列表可重复遍历；同一个已耗尽的迭代器再次遍历不会自动回到开头。</div><p class="small">“书本和书签”用于理解列表场景，不能据此认为任何 Iterable 都可以重复读取。文件或数据流可能共享状态；重新调用 iter() 不保证得到一份全新的数据。</p></article>
+<article class="card"><h3>iter()、next() 与 StopIteration</h3><p><code>iter(source)</code> 获取迭代器；<code>next(it)</code> 取下一项，耗尽时抛出 <code>StopIteration</code>。这表示正常的迭代结束；直接调用 next() 时需要自己处理。</p><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">it = iter([&quot;第一箱&quot;, &quot;第二箱&quot;])
+print(next(it))  # 第一箱
+print(next(it))  # 第二箱
+try:
+    print(next(it))
+except StopIteration:
+    print(&quot;清点结束&quot;)
+
+# next 的第二个参数是耗尽时的默认值
+print(next(it, &quot;没有更多料箱&quot;))  # 没有更多料箱</code></pre></div><div class="reading-flow"><span>iter(source)</span><b>→</b><span>next(it)</span><b>→</b><span>执行循环体，再取下一项</span><b>→</b><span>耗尽：StopIteration，循环结束</span></div><p>for 自动处理取值和耗尽。下面是帮助理解的等价流程示意，try 只包住 next()，避免把循环体本身的异常当成正常结束：</p><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">fruits = [&quot;apple&quot;, &quot;banana&quot;]
+it = iter(fruits)
+while True:
+    try:
+        fruit = next(it)
+    except StopIteration:
+        break
+    print(fruit)</code></pre></div><p class="small">暂时能读懂上述流程即可。自定义 <code>__iter__()</code>、<code>__next__()</code> 可等遇到实际需求后再学。</p></article>
+<article class="card"><h3>range：一张按规则编号的取号单</h3><p><code>range(stop)</code> 从 0 开始；<code>range(start, stop, step)</code> 按步长取整数，始终不包含 stop。step 默认是 1，不能为 0。</p><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">print(list(range(3)))         # [0, 1, 2]
+print(list(range(2, 8, 2)))   # [2, 4, 6]
+print(list(range(3, 0, -1)))  # [3, 2, 1]
+print(list(range(3, 0)))      # []：正步长无法朝 0 前进
+
+for i in range(3):
+    print(&quot;第&quot;, i + 1, &quot;次检查&quot;)
+
+# 同时需要位置与值时，enumerate 更直观
+for index, fruit in enumerate([&quot;apple&quot;, &quot;banana&quot;], start=1):
+    print(index, fruit)  # 1 apple；2 banana</code></pre></div><div class="warning">range 是可重复遍历的不可变整数序列，不是列表，也不是生成器或迭代器。它按规则表示数列，无需先保存所有整数；要手动 next()，先用 <code>it = iter(range(3))</code>。使用 range 后，Python for 仍然遵循迭代机制。</div></article>
+<article class="card"><h3>yield 与 Agent：做好一份，就递出一份</h3><div class="analogy"><span class="emoji">🍜</span><div><strong>生活类比：厨房逐份出餐</strong><p>普通函数像“整桌菜做好后一起交付”；生成器像“做好一道就递出一道，然后暂停等下一次取餐”。yield 会保留现场，下一次请求时从暂停处继续。</p></div></div><p>包含 yield 的函数是生成器函数。调用它先返回生成器对象，函数体到取下一项时才开始执行；遇到 yield 交出一个值并暂停，正常执行结束后迭代也结束。</p><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">def response_stream():
+    print(&quot;开始处理&quot;)
+    yield &quot;正在搜索资料...&quot;
+    yield &quot;正在分析结果...&quot;
+    yield &quot;分析完成。&quot;
+
+stream = response_stream()  # 此处还不打印“开始处理”
+print(next(stream))        # 先打印“开始处理”，再打印“正在搜索资料...”
+for message in stream:
+    print(message)         # 正在分析结果... / 分析完成。
+print(list(stream))        # []：同一个流已消耗完</code></pre></div><p>下面模拟同步 Agent 事件流，无需账号、网络或第三方库，可直接复制到 Python 3 运行：</p><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">def agent_events():
+    yield {&quot;type&quot;: &quot;status&quot;, &quot;text&quot;: &quot;正在整理回答&quot;}
+    yield {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;你好，&quot;}
+    yield {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;这里是分析结果。&quot;}
+
+parts = []
+for event in agent_events():
+    if event[&quot;type&quot;] == &quot;text&quot;:
+        print(event[&quot;text&quot;], end=&quot;&quot;, flush=True)
+        parts.append(event[&quot;text&quot;])
+print()
+answer = &quot;&quot;.join(parts)
+print(&quot;完整回答：&quot;, answer)
+# 你好，这里是分析结果。
+# 完整回答： 你好，这里是分析结果。</code></pre></div><p>读代码时沿着“事件来源 → 逐项获取 → 判断类型 → 显示或收集”的顺序看。边接收边显示可以更早展示已有内容；上例为保留完整回答仍会累计文本，因此总存储量会随回答长度增长。</p><div class="warning">这是本地同步模拟，不会连接真实模型，也没有模拟网络延迟。真实 SDK 的事件结构可能不同；异步流可能使用 <code>async for</code>，需要后续学习 async/await。不要先遍历流做日志，再指望同一个流从头生成回答。</div></article>
+<article class="card"><h3>亲手推进：同一个迭代器不会倒带</h3><div class="demo"><h4>列表 [10, 20, 30] 与它的迭代进度</h4><p class="small">这是浏览器中的概念演示。连续点击两次 next(it)，再点 for，观察它只取剩余的 30；重新遍历列表则会得到全部三项。</p><div class="buttons"><button class="action primary" id="iterNext">next(it)</button><button class="action" id="iterRest">for n in it</button><button class="action" id="iterList">for n in numbers</button><button class="action" id="iterReset">重新创建 it</button></div><div class="result" id="iterResult" aria-live="polite"></div></div></article>
+<article class="card"><h3>理解练习：先预测，再展开解析</h3><div class="mini-quiz"><span class="tagline">01 / 本次已经答对</span><h4>连续取过 10 和 20，for 会打印什么？</h4><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">numbers = [10, 20, 30]
+it = iter(numbers)
+print(next(it))
+print(next(it))
+for n in it:
+    print(n)</code></pre></div><details><summary>查看答案与原因</summary><p><strong>整个程序依次打印 10、20、30；最后的 for 只打印 30。</strong>你的解释是：“迭代器会向后取下一个元素，已经取过了 20，所以最后一个是 30。”再补上原因：for 调用 iter(it) 得到它自身，会继续原来的进度。</p></details></div><div class="mini-quiz"><span class="tagline">02 / 重复遍历</span><h4>两个 print 各输出什么？</h4><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">numbers = [10, 20, 30]
+it = iter(numbers)
+print(list(it))
+print(list(it))</code></pre></div><details><summary>查看答案与原因</summary><p><strong>[10, 20, 30]，然后是 []。</strong>第一次 list(it) 消耗了整个迭代器。若要重复遍历可保留 numbers；若来源可重新创建，也可重新获取数据流。</p></details></div><div class="mini-quiz"><span class="tagline">03 / range 边界</span><h4>这张倒数取号单有哪些号码？</h4><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">print(list(range(5, 0, -2)))</code></pre></div><details><summary>查看答案与原因</summary><p><strong>[5, 3, 1]</strong>。从 5 开始每次减 2，stop=0 不包含。range 本身可以再次遍历。</p></details></div><div class="mini-quiz"><span class="tagline">04 / yield 暂停</span><h4>输出顺序是什么？</h4><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">def snack():
+    print(&quot;制作&quot;)
+    yield &quot;饼干&quot;
+    print(&quot;收工&quot;)
+
+g = snack()
+print(&quot;已接单&quot;)
+print(next(g))
+print(next(g, &quot;结束&quot;))</code></pre></div><details><summary>查看答案与原因</summary><p><strong>依次为：已接单、制作、饼干、收工、结束。</strong>调用 snack() 只创建生成器；第一次 next 才开始制作；第二次 next 从 yield 后继续，耗尽后返回默认值。</p></details></div><div class="mini-quiz"><span class="tagline">05 / Agent 一次性数据流</span><h4>为什么第二个循环没有输出？怎样保留内容？</h4><div class="codebox"><button class="copy">复制</button><pre><code class="language-python">def chunks():
+    yield &quot;你&quot;
+    yield &quot;好&quot;
+
+stream = chunks()
+for text in stream:
+    print(&quot;日志：&quot;, text)
+for text in stream:
+    print(&quot;页面：&quot;, text)</code></pre></div><details><summary>查看答案与原因</summary><p><strong>日志循环已耗尽 stream。</strong>可以在同一个循环中同时记录和显示；需要回看时可边读取边保存。对有限且较小的数据，也可先用 list(stream) 缓存，再重复遍历缓存，但这会等待读取完成并占用存储空间。</p></details></div><div class="core">掌握标准：熟练读懂 for；分清数据来源与迭代进度；认识 iter()/next()/StopIteration；会用 range；理解 yield 的暂停与继续。现阶段无需自己实现迭代器。</div><p class="small">进一步核对：<a href="https://docs.python.org/3/tutorial/controlflow.html#for-statements">Python for 与 range</a> · <a href="https://docs.python.org/3/tutorial/classes.html#iterators">Python 迭代器与生成器</a> · <a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.14.2">Java 增强 for 规范</a></p></article>
+</section>
 <div class="footer">Python 基础学习笔记 · 基于当前学习讨论整理 · 无需互联网连接 · 可在浏览器中打印为 PDF</div>
 </main></div>
 <script>
 (()=>{'use strict';const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];function show(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;panels[j].classList.toggle('active',j===i)});document.getElementById('prog').style.width=((i+1)/tabs.length*100)+'%';if(location.hash!==`#topic-${i+1}`)history.replaceState(null,'',`#topic-${i+1}`)}tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>show(i));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();let j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;show(j);tabs[j].focus()}})});const h=location.hash.match(/^#topic-(\d+)$/);if(h)show(Math.max(0,Math.min(tabs.length-1,Number(h[1])-1)));document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{let code=btn.parentElement.querySelector('code').textContent;try{await navigator.clipboard.writeText(code);btn.textContent='已复制'}catch{btn.textContent='请选择代码复制'}setTimeout(()=>btn.textContent='复制',1500)}));let first=[1,2],second=first;const refResult=document.getElementById('refResult');function renderRef(){refResult.textContent=`a → [${first.join(', ')}]\nb → [${second.join(', ')}]\na is b → ${first===second?'True':'False'}`}document.getElementById('appendBtn').onclick=()=>{second.push(3);renderRef()};document.getElementById('rebindBtn').onclick=()=>{second=[4,5];renderRef()};document.getElementById('resetRef').onclick=()=>{first=[1,2];second=first;renderRef()};renderRef();const fmt=n=>n.toString(2).padStart(8,'0');function renderBit(){let a=Number(document.getElementById('bitA').value),b=Number(document.getElementById('bitB').value);document.getElementById('bitAValue').textContent=a;document.getElementById('bitBValue').textContent=b;document.getElementById('bitResult').textContent=`A            ${fmt(a)}  (${a})\nB            ${fmt(b)}  (${b})\nA & B        ${fmt(a&b)}  (${a&b})\nA >> B       ${fmt(a>>b)}  (${a>>b})`}function renderXor(){let a=Number(document.getElementById('xorA').value),b=Number(document.getElementById('xorB').value);document.getElementById('xorAValue').textContent=a;document.getElementById('xorBValue').textContent=b;document.getElementById('xorResult').textContent=`A       ${fmt(a)}  (${a})\nB       ${fmt(b)}  (${b})\nA ^ B   ${fmt(a^b)}  (${a^b})\n(A ^ B) ^ B = ${((a^b)^b)}  （还原 A）`}['bitA','bitB'].forEach(id=>document.getElementById(id).addEventListener('input',renderBit));['xorA','xorB'].forEach(id=>document.getElementById(id).addEventListener('input',renderXor));renderBit();renderXor()})();
+</script>
+<script>
+// 独立概念演示：保留原有导航、复制及位运算交互。
+(()=>{'use strict';const values=[10,20,30];let position=0;
+const result=document.getElementById('iterResult');
+function render(message){result.textContent=message+'\n进度：'+position+'/3；原列表仍是 [10, 20, 30]'}
+document.getElementById('iterNext').onclick=()=>{if(position<values.length){render('next(it) → '+values[position++])}else{render('next(it) → StopIteration：没有更多元素')}};
+document.getElementById('iterRest').onclick=()=>{const rest=values.slice(position);position=values.length;render(rest.length?'for 输出：'+rest.join('、'):'for 无输出：迭代器已耗尽')};
+document.getElementById('iterList').onclick=()=>render('重新遍历列表输出：10、20、30（不改变 it 的进度）');
+document.getElementById('iterReset').onclick=()=>{position=0;render('it = iter(numbers)：创建新的迭代器')};
+render('it = iter(numbers)：准备取第一项');
+})();
 </script>
 </body></html>
