@@ -29,6 +29,7 @@
 <button class="tab" role="tab" aria-selected="false" aria-controls="p13" id="t13" data-tab="13"><span class="num">14</span> 列表错题强化</button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p14" id="t14" data-tab="14"><span class="num">15</span> 哈希与集合强化</button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p15" id="t15" data-tab="15"><span class="num">16</span> for 与迭代器</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p16" id="t16" data-tab="16"><span class="num">17</span> 函数参数与引用</button>
 </nav><div class="progress"><div id="prog"></div></div><div class="sidebar-note">建议路径：先理解变量与对象 → 可变性 → 容器 → 类与类型，再学习其他独立语法。<br><br>新增内容：for 循环、Java 对比、迭代器、range、生成器与 Agent 流式处理。<br><br>提示：<span class="kbd">←</span> <span class="kbd">→</span> 可切换标签（导航聚焦时）。</div></aside><main class="content">
 <section class="panel active" id="p0" role="tabpanel" aria-labelledby="t0"><div class="topic-head"><div class="kicker">00 / OVERVIEW</div><h2>先建立一张知识地图</h2><p>这些问题看似零散，其实可以分为“对象模型”“日常语法”和“底层运算”三个层次。</p></div><article class="card"><h3>三条主线</h3><div class="tiles"><div class="tile"><strong>① 数据究竟是什么？</strong><p>变量、引用、对象、类、字面量、可变性。解决“代码究竟在改变什么”的问题。</p></div><div class="tile"><strong>② 如何组织与使用数据？</strong><p>列表、元组、集合、冻结集合、浅拷贝、哈希、作用域、字符串格式化、for 与迭代器。解决“怎么写清晰且正确的程序”。</p></div><div class="tile"><strong>③ 整数如何在二进制层面运算？</strong><p>AND、OR、XOR、左右移。解决“为什么看似奇怪的整数计算会得到这个结果”。</p></div><div class="tile"><strong>④ 什么值得优先掌握？</strong><p>阅读 Python / AI Agent 代码时，变量引用、容器、作用域、字符串处理比复杂位运算更常用。</p></div></div></article><article class="card"><h3>最值得反复思考的三句话</h3><div class="core">变量名引用对象；赋值和修改对象不是一回事。</div><div class="core">类可以把数据与操作数据的行为组织在一起，但设计对象更重要的是划清职责边界。</div><div class="core">判断一个操作是否合法，要看它修改了哪个对象，以及那个对象是否允许修改。</div><p class="small">左侧选择主题开始阅读。各主题独立成页，可以直接当作速查手册使用。</p></article></section>
 <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1"><div class="topic-head"><div class="kicker">01 / OBJECT MODEL</div><h2>变量与对象引用</h2><p>先分清“名字”和“东西”，很多 Python 疑问会迎刃而解。</p></div><article class="card"><h3>一个变量究竟是什么？</h3><div class="core">变量名是对象的引用名称。<code>=</code> 通常让变量名绑定到右侧表达式得到的对象。</div><div class="analogy"><span class="emoji">🏷️</span><div><strong>生活类比：标签与盒子</strong><p>对象是盒子，变量名是贴在盒子上的标签。把标签从旧盒子移到新盒子，不会改变旧盒子内部的东西。</p></div></div><div class="codebox"><button class="copy">复制</button><pre><code>a = [1, 2]
@@ -427,6 +428,100 @@ for text in stream:
 for text in stream:
     print(&quot;页面：&quot;, text)</code></pre></div><details><summary>查看答案与原因</summary><p><strong>日志循环已耗尽 stream。</strong>可以在同一个循环中同时记录和显示；需要回看时可边读取边保存。对有限且较小的数据，也可先用 list(stream) 缓存，再重复遍历缓存，但这会等待读取完成并占用存储空间。</p></details></div><div class="core">掌握标准：熟练读懂 for；分清数据来源与迭代进度；认识 iter()/next()/StopIteration；会用 range；理解 yield 的暂停与继续。现阶段无需自己实现迭代器。</div><p class="small">进一步核对：<a href="https://docs.python.org/3/tutorial/controlflow.html#for-statements">Python for 与 range</a> · <a href="https://docs.python.org/3/tutorial/classes.html#iterators">Python 迭代器与生成器</a> · <a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.14.2">Java 增强 for 规范</a></p></article>
 </section>
+
+<section class="panel" id="p16" role="tabpanel" aria-labelledby="t16">
+<div class="topic-head"><div class="kicker">16 / FUNCTION ARGUMENTS</div><h2>函数传参：传进去的究竟是什么？</h2><p>函数参数是一个局部名称；传入列表时不会自动转换数据类型或复制列表。</p></div>
+<article class="card"><h3>一句话理解</h3>
+<div class="core">调用函数时，函数中的形参名称会绑定到实参所引用的对象。对象本身不会因为进入函数而改变类型。</div>
+<div class="analogy"><span class="emoji">🏷️</span><div><strong>生活类比：给同一个储物箱贴两个标签</strong><p>函数外叫 <code>fruits</code>，函数内叫 <code>food</code>，就像一个箱子有两个不同的取用名称。箱子并没有因为进入函数就变成另一种容器，也不会自动被复制。</p></div></div>
+<div class="reading-flow"><span>外部名称 fruits</span><b>↘</b><span>同一个 list 对象</span><b>↖</b><span>函数形参 food</span></div>
+<div class="codebox"><button class="copy">复制</button><pre><code>def show(food):
+    print(type(food))
+    print(food[0])
+
+fruits = ["apple", "banana", "cherry"]
+show(fruits)
+
+# &lt;class 'list'&gt;
+# apple</code></pre></div>
+<p><code>food</code> 是形参（parameter），<code>fruits</code> 是调用时提供的实参表达式（argument）。在函数内部，<code>food</code> 仍然引用 <code>list</code> 对象，因此可以通过索引取元素。</p>
+</article>
+<article class="card"><h3>最易混淆：修改对象 vs 重新绑定参数</h3>
+<div class="tiles"><div class="tile"><strong>原地修改：影响共享的列表</strong><p><code>items.append(3)</code> 改变的是原列表对象，函数外部也能观察到。</p></div><div class="tile"><strong>重新赋值：只更换函数内的引用</strong><p><code>items = [1, 2, 3]</code> 为形参绑定新列表，不会修改原列表。</p></div></div>
+<div class="codebox"><button class="copy">复制</button><pre><code>def add_item(items):
+    items.append(3)
+
+numbers = [1, 2]
+add_item(numbers)
+print(numbers)  # [1, 2, 3]</code></pre></div>
+<div class="codebox"><button class="copy">复制</button><pre><code>def replace_local(items):
+    items = [1, 2, 3]  # 只是函数内部重新绑定
+
+numbers = [1, 2]
+replace_local(numbers)
+print(numbers)  # [1, 2]</code></pre></div>
+<div class="analogy"><span class="emoji">📦</span><div><strong>生活类比：箱子里的货物与箱子标签</strong><p><code>append()</code> 是往双方共用的箱子里放一件货物；<code>items = [...]</code> 是把函数内部的标签改贴到另一个新箱子。原来的箱子没有变化。</p></div></div>
+<div class="demo"><h4>动手观察：形参引用如何变化</h4>
+<div class="buttons"><button class="action" id="argAppend">函数内 append(3)</button><button class="action" id="argRebind">函数内 items = [9, 9]</button><button class="action" id="argReset">重置</button></div>
+<div class="result" id="argResult" aria-live="polite"></div>
+<p class="small">每次模拟一次函数调用；函数结束后，局部名称 items 不再保留。注意两种操作对外部 numbers 的影响。</p></div>
+</article>
+<article class="card"><h3>同一个函数能接收不同数据类型吗？</h3>
+<p>可以，但<strong>不会自动把不同类型转换成相同类型</strong>。方法能否调用，由运行时对象类型决定。</p>
+<div class="codebox"><button class="copy">复制</button><pre><code>def inspect(data):
+    print(type(data))
+
+inspect(10)          # int
+inspect("apple")     # str
+inspect([1, 2, 3])   # list
+inspect({"a": 1})    # dict
+
+def add(data):
+    data.append(100)
+
+add([1, 2])  # 可以
+# add("apple")  # AttributeError，str 没有 append()</code></pre></div>
+<div class="warning">即使写了 <code>def handle(items: list):</code>，普通 Python 运行时也不会自动强制检查或转换传入参数。类型注解主要用于文档、编辑器和静态类型检查工具。</div>
+<div class="core">这个机制常称为 call by sharing（共享传参）：函数接收对象引用，既不是自动深拷贝，也不是能随意重绑调用方变量的“引用变量传参”。</div>
+</article>
+<article class="card"><h3>AI Agent 代码中的典型用途</h3>
+<div class="codebox"><button class="copy">复制</button><pre><code>def register_tool(tools, tool_name):
+    tools.append(tool_name)
+
+agent_tools = ["search"]
+register_tool(agent_tools, "calculator")
+print(agent_tools)  # ['search', 'calculator']
+
+def choose_tools(tools):
+    tools = ["read"]  # 只更新内部形参
+    return tools
+
+new_tools = choose_tools(agent_tools)
+print(agent_tools)  # ['search', 'calculator']
+print(new_tools)    # ['read']</code></pre></div>
+<p>阅读 Agent 的任务队列、对话消息列表或工具注册表时，优先判断：<strong>函数在原地修改共享对象，还是创建新对象并通过 return 返回？</strong> 这比记忆某个参数名更重要。</p>
+</article>
+<article class="card"><h3>理解练习：先预测再看解析</h3>
+<div class="mini-quiz"><span class="tagline">01 / 原地修改</span><h4>最终输出什么？</h4><div class="codebox"><button class="copy">复制</button><pre><code>def f(x):
+    x.append(8)
+
+a = [1]
+f(a)
+print(a)</code></pre></div><details><summary>查看答案与原因</summary><p><strong>[1, 8]</strong>。形参 x 与实参 a 引用同一列表，append 原地修改它。</p></details></div>
+<div class="mini-quiz"><span class="tagline">02 / 重新绑定</span><h4>最终输出什么？</h4><div class="codebox"><button class="copy">复制</button><pre><code>def f(x):
+    x = [8]
+    return x
+
+a = [1]
+b = f(a)
+print(a, b)</code></pre></div><details><summary>查看答案与原因</summary><p><strong>[1] [8]</strong>。重新赋值只影响函数内部 x，return 将新列表交给 b；原列表 a 没有改变。</p></details></div>
+<div class="mini-quiz"><span class="tagline">03 / 方法与类型</span><h4>传入字符串时，函数能否自动把它当作列表并调用 append？</h4><div class="codebox"><button class="copy">复制</button><pre><code>def f(data):
+    data.append("x")
+
+f("abc")</code></pre></div><details><summary>查看答案与原因</summary><p><strong>不能，会出现 AttributeError。</strong> 形参引用的仍是 str 对象；Python 不会因进入函数就将它转换为 list。</p></details></div>
+<div class="core">读代码时只问两个问题：参数指向哪个对象？这一行是修改该对象，还是把参数名绑定到另一个对象？</div>
+</article>
+</section>
 <div class="footer">Python 基础学习笔记 · 基于当前学习讨论整理 · 无需互联网连接 · 可在浏览器中打印为 PDF</div>
 </main></div>
 <script>
@@ -443,5 +538,12 @@ document.getElementById('iterList').onclick=()=>render('重新遍历列表输出
 document.getElementById('iterReset').onclick=()=>{position=0;render('it = iter(numbers)：创建新的迭代器')};
 render('it = iter(numbers)：准备取第一项');
 })();
+</script>
+<script>
+(()=>{'use strict';let numbers=[1,2];const el=document.getElementById('argResult');function render(note){el.textContent='外部 numbers → ['+numbers.join(', ')+']\n'+note}
+document.getElementById('argAppend').onclick=()=>{numbers.push(3);render('本次函数调用：items.append(3) 修改了共享列表')};
+document.getElementById('argRebind').onclick=()=>{const items=[9,9];render('本次函数调用：items → ['+items.join(', ')+']（新列表）；numbers 不变')};
+document.getElementById('argReset').onclick=()=>{numbers=[1,2];render('等待选择操作')};
+render('等待选择操作');})();
 </script>
 </body></html>
