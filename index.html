@@ -30,6 +30,7 @@
 <button class="tab" role="tab" aria-selected="false" aria-controls="p14" id="t14" data-tab="14"><span class="num">15</span> 哈希与集合强化</button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p15" id="t15" data-tab="15"><span class="num">16</span> for 与迭代器</button>
 <button class="tab" role="tab" aria-selected="false" aria-controls="p16" id="t16" data-tab="16"><span class="num">17</span> 函数参数与引用</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p17" id="t17" data-tab="17"><span class="num">18</span> 迭代器的三个方法</button>
 </nav><div class="progress"><div id="prog"></div></div><div class="sidebar-note">建议路径：先理解变量与对象 → 可变性 → 容器 → 类与类型，再学习其他独立语法。<br><br>新增内容：for 循环、Java 对比、迭代器、range、生成器与 Agent 流式处理。<br><br>提示：<span class="kbd">←</span> <span class="kbd">→</span> 可切换标签（导航聚焦时）。</div></aside><main class="content">
 <section class="panel active" id="p0" role="tabpanel" aria-labelledby="t0"><div class="topic-head"><div class="kicker">00 / OVERVIEW</div><h2>先建立一张知识地图</h2><p>这些问题看似零散，其实可以分为“对象模型”“日常语法”和“底层运算”三个层次。</p></div><article class="card"><h3>三条主线</h3><div class="tiles"><div class="tile"><strong>① 数据究竟是什么？</strong><p>变量、引用、对象、类、字面量、可变性。解决“代码究竟在改变什么”的问题。</p></div><div class="tile"><strong>② 如何组织与使用数据？</strong><p>列表、元组、集合、冻结集合、浅拷贝、哈希、作用域、字符串格式化、for 与迭代器。解决“怎么写清晰且正确的程序”。</p></div><div class="tile"><strong>③ 整数如何在二进制层面运算？</strong><p>AND、OR、XOR、左右移。解决“为什么看似奇怪的整数计算会得到这个结果”。</p></div><div class="tile"><strong>④ 什么值得优先掌握？</strong><p>阅读 Python / AI Agent 代码时，变量引用、容器、作用域、字符串处理比复杂位运算更常用。</p></div></div></article><article class="card"><h3>最值得反复思考的三句话</h3><div class="core">变量名引用对象；赋值和修改对象不是一回事。</div><div class="core">类可以把数据与操作数据的行为组织在一起，但设计对象更重要的是划清职责边界。</div><div class="core">判断一个操作是否合法，要看它修改了哪个对象，以及那个对象是否允许修改。</div><p class="small">左侧选择主题开始阅读。各主题独立成页，可以直接当作速查手册使用。</p></article></section>
 <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1"><div class="topic-head"><div class="kicker">01 / OBJECT MODEL</div><h2>变量与对象引用</h2><p>先分清“名字”和“东西”，很多 Python 疑问会迎刃而解。</p></div><article class="card"><h3>一个变量究竟是什么？</h3><div class="core">变量名是对象的引用名称。<code>=</code> 通常让变量名绑定到右侧表达式得到的对象。</div><div class="analogy"><span class="emoji">🏷️</span><div><strong>生活类比：标签与盒子</strong><p>对象是盒子，变量名是贴在盒子上的标签。把标签从旧盒子移到新盒子，不会改变旧盒子内部的东西。</p></div></div><div class="codebox"><button class="copy">复制</button><pre><code>a = [1, 2]
@@ -522,6 +523,81 @@ f("abc")</code></pre></div><details><summary>查看答案与原因</summary><p><
 <div class="core">读代码时只问两个问题：参数指向哪个对象？这一行是修改该对象，还是把参数名绑定到另一个对象？</div>
 </article>
 </section>
+
+<section class="panel" id="p17" role="tabpanel" aria-labelledby="t17">
+<div class="topic-head"><div class="kicker">17 / ITERATOR LIFECYCLE</div><h2>__init__、__iter__、__next__：创建、获取与取值</h2><p>三个方法各管一件事：初始化对象状态、提供迭代器、取得下一项。理解调用时机，比背诵方法名更重要。</p></div>
+<article class="card"><h3>先记住一张对照表</h3>
+<table><thead><tr><th>方法</th><th>什么时候触发</th><th>主要职责</th></tr></thead><tbody><tr><td><code>__init__()</code></td><td>正常实例化对象时</td><td>初始化实例状态；必须返回 None</td></tr><tr><td><code>__iter__()</code></td><td><code>iter(obj)</code> 或普通 <code>for</code> 开始时</td><td>返回迭代器对象</td></tr><tr><td><code>__next__()</code></td><td><code>next(it)</code> 或循环获取下一项时</td><td>返回一个元素；耗尽时抛出 <code>StopIteration</code></td></tr></tbody></table>
+<div class="analogy"><span class="emoji">📦</span><div><strong>仓库管理员的类比</strong><p><code>__init__</code> 像管理员上岗登记初始位置；<code>__iter__</code> 像接到“请开始发货”的请求并提供负责发货的管理员；<code>__next__</code> 像每次领取下一件货物。</p></div></div>
+<div class="core">__iter__ 可以执行代码，但并不替代 __init__。是否显式编写 __init__，取决于类是否需要自定义初始化逻辑。</div>
+</article>
+<article class="card"><h3>核心问题：init 写 1，iter 写 100，最终是多少？</h3>
+<div class="codebox"><button class="copy">复制</button><pre><code>class MyIterator:
+    def __init__(self):
+        self.number = 1
+
+    def __iter__(self):
+        self.number = 100
+        return self
+
+    def __next__(self):
+        result = self.number
+        self.number += 1
+        return result
+
+obj = MyIterator()
+print(obj.number)  # 1：只执行了 __init__
+
+it = iter(obj)
+print(obj.number)  # 100：__iter__ 已覆盖 number
+print(it is obj)   # True：return self 返回对象自身
+
+print(next(it))    # 100
+print(obj.number)  # 101：__next__ 已递增</code></pre></div>
+<div class="core">没有所谓“__init__ 的优先级高于 __iter__”。访问的是同一个对象属性 <code>self.number</code>，后执行的赋值覆盖先执行的赋值。</div>
+<p>如果创建对象后暂时<strong>没有</strong>调用 <code>iter(obj)</code> 或开始 <code>for</code>，那么 <code>number</code> 仍是 1。只调用 <code>iter(obj)</code> 后才变为 100。</p>
+</article>
+<article class="card"><h3>可交互：观察调用顺序与状态变化</h3>
+<div class="demo"><h4>MyIterator 实例状态</h4>
+<div class="buttons"><button class="action" id="lifeCreate">创建对象</button><button class="action" id="lifeIter">调用 iter(obj)</button><button class="action" id="lifeNext">调用 next(it)</button></div>
+<div class="result" id="lifeResult" aria-live="polite"></div><p class="small">模拟上面示例的状态变化。点“创建对象”重新开始；<code>__next__</code> 只在调用后使数值加 1。</p></div>
+<div class="warning">这里的示例 <code>__next__</code> 没有停止条件，因此可以无限产生整数。实际需要有限遍历时，应在适当位置抛出 StopIteration。</div>
+</article>
+<article class="card"><h3>为什么一般不在迭代器的 __iter__ 中重置进度？</h3>
+<div class="codebox"><button class="copy">复制</button><pre><code>it = MyIterator()
+print(next(it))  # 1：可直接对迭代器取值
+print(next(it))  # 2
+
+for x in it:     # 这里会调用 iter(it)，number 重置为 100
+    print(x)
+    break        # 演示一次，避免无限循环
+# 输出 100，而不是 3</code></pre></div>
+<p>上面的类虽然能运行，却会在每次调用 <code>iter(it)</code> 时意外重置状态。<strong>规范的迭代器通常要求 <code>__iter__()</code> 返回自身且不重置其遍历进度。</strong></p>
+<div class="codebox"><button class="copy">复制</button><pre><code>class BagIterator:
+    def __init__(self):
+        self.number = 1
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.number &gt; 3:
+            raise StopIteration
+        result = self.number
+        self.number += 1
+        return result
+
+for bag in BagIterator():
+    print(bag)  # 1、2、3</code></pre></div>
+<p>若希望<strong>每次</strong>遍历都从头开始，可以让可迭代对象的 <code>__iter__()</code> 返回一个新的迭代器，例如 <code>return iter(self.data)</code>，而不是把已有迭代器的进度重置。列表便具有这种可重复遍历的行为。</p>
+</article>
+<article class="card"><h3>读懂 Agent 代码的最低要求</h3>
+<p>在流式响应或生成器中，要特别留意状态：一次性迭代器可能已被消费；重复 <code>for</code> 不一定从头获取数据。阅读时按顺序问：<strong>何时创建对象？何时获取迭代器？next 获取的数据从哪里来？状态是否被修改？</strong></p>
+<div class="mini-quiz"><span class="tagline">练习 01 / 调用时机</span><h4>执行 <code>obj = MyIterator()</code> 后，没有调用 iter，number 是多少？</h4><details><summary>查看答案</summary><p><strong>1</strong>。对象创建时运行 __init__，此时还没有调用 __iter__。</p></details></div>
+<div class="mini-quiz"><span class="tagline">练习 02 / 同一对象</span><h4>执行 <code>it = iter(obj)</code> 后，为什么 <code>obj.number</code> 和 <code>it.number</code> 都是 100？</h4><details><summary>查看答案</summary><p><strong>__iter__ 返回 self，it 和 obj 指向同一个对象。</strong> __iter__ 已对该对象的 number 属性赋值 100。</p></details></div>
+<div class="mini-quiz"><span class="tagline">练习 03 / 代码设计</span><h4>如果要保留迭代进度，应该把 <code>self.number = 1</code> 放在哪个方法？</h4><details><summary>查看答案</summary><p><strong>通常放在 __init__ 中。</strong> __iter__ 只返回 self，避免每次 for 开始时重置已有迭代器的进度。</p></details></div>
+</article>
+</section>
 <div class="footer">Python 基础学习笔记 · 基于当前学习讨论整理 · 无需互联网连接 · 可在浏览器中打印为 PDF</div>
 </main></div>
 <script>
@@ -545,5 +621,12 @@ document.getElementById('argAppend').onclick=()=>{numbers.push(3);render('本次
 document.getElementById('argRebind').onclick=()=>{const items=[9,9];render('本次函数调用：items → ['+items.join(', ')+']（新列表）；numbers 不变')};
 document.getElementById('argReset').onclick=()=>{numbers=[1,2];render('等待选择操作')};
 render('等待选择操作');})();
+</script>
+<script>
+(()=>{'use strict';let n=null,got=false;const out=document.getElementById('lifeResult');function render(note){out.textContent=(n===null?'尚未创建 obj':'obj.number = '+n+'；it '+(got?'与 obj 为同一个对象':'尚未通过 iter(obj) 获取'))+'\n'+note}
+document.getElementById('lifeCreate').onclick=()=>{n=1;got=false;render('__init__ 执行：self.number = 1')};
+document.getElementById('lifeIter').onclick=()=>{if(n===null){render('请先创建对象');return}n=100;got=true;render('__iter__ 执行：self.number = 100；return self')};
+document.getElementById('lifeNext').onclick=()=>{if(n===null){render('请先创建对象');return}if(!got){render('请先调用 iter(obj)；这里演示经由 it 的 next()');return}const old=n;n++;render('__next__ 返回 '+old+'，然后将 number 增为 '+n)};
+render('先点击“创建对象”');})();
 </script>
 </body></html>
